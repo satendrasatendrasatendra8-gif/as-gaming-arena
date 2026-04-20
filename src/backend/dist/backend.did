@@ -1,0 +1,147 @@
+type WithdrawStatus = 
+ variant {
+   cancelled;
+   paid;
+   pending;
+ };
+type WithdrawRequestPublic = 
+ record {
+   amount: nat;
+   id: WithdrawId;
+   status: WithdrawStatus;
+   timestamp: Timestamp;
+   upiId: text;
+   userId: UserId;
+ };
+type WithdrawId = nat;
+type UserPublic = 
+ record {
+   freefireUid: text;
+   id: UserId;
+   name: text;
+   walletBalance: nat;
+ };
+type UserId = principal;
+type TxId = nat;
+type TransactionType = 
+ variant {
+   addMoney;
+   adminBonus;
+   debit;
+   win;
+   withdraw;
+ };
+type TransactionStatus = 
+ variant {
+   pending;
+   rejected;
+   success;
+ };
+type TransactionPublic = 
+ record {
+   amount: nat;
+   id: TxId;
+   note: text;
+   status: TransactionStatus;
+   timestamp: Timestamp;
+   txType: TransactionType;
+   userId: UserId;
+ };
+type TournamentPublic = 
+ record {
+   entryFee: nat;
+   id: TournamentId;
+   isPaid: bool;
+   joinedCount: nat;
+   mapName: text;
+   matchName: text;
+   maxPlayers: nat;
+   prizePool: nat;
+   roomId: text;
+   roomPassword: text;
+   scheduledAt: Timestamp;
+   status: MatchStatus;
+   winners: vec UserId;
+ };
+type TournamentId = nat;
+type Timestamp = int;
+type ParticipantPublic = 
+ record {
+   freefireUid: text;
+   isWinner: bool;
+   joinedAt: Timestamp;
+   userId: UserId;
+ };
+type MatchStatus = 
+ variant {
+   completed;
+   live;
+   upcoming;
+ };
+type CreateTournamentInput = 
+ record {
+   entryFee: nat;
+   mapName: text;
+   matchName: text;
+   maxPlayers: nat;
+   prizePool: nat;
+   scheduledAt: Timestamp;
+ };
+type AdminEarningsSummary = 
+ record {
+   commissionEarnings: nat;
+   totalEarnings: nat;
+   withdrawFees: nat;
+ };
+service : {
+  adminAddCoinsToUser: (token: text, userId: UserId, amount: nat, reason:
+   text) -> (variant {
+               err: text;
+               ok: nat;
+             });
+  adminApproveAddMoney: (txId: nat, adminToken: text) -> (bool);
+  adminApproveWithdraw: (withdrawId: nat, adminToken: text) -> (bool);
+  adminCreateTournament: (input: CreateTournamentInput, adminToken: text) ->
+   (nat);
+  adminGetAllTransactions: (adminToken: text) ->
+   (vec TransactionPublic) query;
+  adminGetAllUsers: (adminToken: text) -> (vec UserPublic) query;
+  adminGetEarnings: (adminToken: text) -> (AdminEarningsSummary) query;
+  adminGetPendingAddMoney: (adminToken: text) ->
+   (vec TransactionPublic) query;
+  adminGetPendingWithdrawals: (adminToken: text) ->
+   (vec WithdrawRequestPublic) query;
+  adminGetTournaments: (adminToken: text) -> (vec TournamentPublic) query;
+  adminLogin: (email: text, password: text) -> (opt text);
+  adminLogout: (token: text) -> ();
+  adminMarkWinner: (tournamentId: nat, winnerId: UserId, adminToken: 
+   text) -> (variant {
+               err: text;
+               ok;
+             });
+  adminRejectAddMoney: (txId: nat, adminToken: text) -> (bool);
+  adminRejectWithdraw: (withdrawId: nat, adminToken: text) -> (bool);
+  adminSelectWinners: (tournamentId: nat, winnerIds: vec UserId, adminToken:
+   text) -> (bool);
+  adminSetMatchStatus: (tournamentId: nat, status: MatchStatus, adminToken:
+   text) -> (bool);
+  adminSetRoomCredentials: (tournamentId: nat, roomId: text, roomPassword:
+   text, adminToken: text) -> (bool);
+  getMe: () -> (opt UserPublic) query;
+  getMyParticipations: () -> (vec TournamentPublic) query;
+  getMyTransactions: () -> (vec TransactionPublic) query;
+  getMyWithdrawals: () -> (vec WithdrawRequestPublic) query;
+  getTournament: (tournamentId: nat) -> (opt TournamentPublic) query;
+  getTournamentParticipants: (tournamentId: nat, adminToken: text) ->
+   (opt vec ParticipantPublic) query;
+  getTournaments: () -> (vec TournamentPublic) query;
+  getWalletBalance: () -> (opt nat) query;
+  joinTournament: (tournamentId: nat, freefireUid: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  register: (name: text, freefireUid: text) -> (bool);
+  requestAddMoney: (amount: nat) -> (nat);
+  requestWithdraw: (amount: nat, upiId: text) -> (nat);
+}

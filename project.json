@@ -1,0 +1,25 @@
+{
+  "overview": "AS Gaming Arena is a dark-themed mobile-first esports tournament platform for BGMI and Free Fire. Players manage a coin wallet, join paid tournaments, and earn rewards through kill submissions. Admins control everything from match creation to payment approvals via a dedicated admin panel, all powered by Firebase real-time sync.",
+  "features": [
+    "Coin wallet with UPI deposit requests and admin approval",
+    "Secure withdrawal system with manual admin payout approval",
+    "Tournament system for BGMI and Free Fire with match scheduling",
+    "Join matches with coins, room credentials revealed on match start",
+    "Per Kill Earnings — submit kills with screenshot, earn coins on approval",
+    "Full admin panel: Deposits, Withdrawals, Kills, Matches, Users tabs",
+    "Real-time Firestore listeners for live balance, match, and transaction updates",
+    "Dark gaming theme with red/crimson accents, mobile-first layout"
+  ],
+  "category": "gaming",
+  "tags": [
+    "gaming",
+    "tournament",
+    "esports",
+    "bgmi",
+    "free-fire",
+    "firebase",
+    "wallet",
+    "admin-panel"
+  ],
+  "last_updated": "2026-04-20T02:10:34.743Z"
+}
